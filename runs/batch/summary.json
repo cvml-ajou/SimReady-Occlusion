@@ -1,0 +1,26 @@
+{
+  "flamingo": {
+    "A_top_occ": "0.8",
+    "B_base_occ": "0.8"
+  },
+  "unicorn": {
+    "A_top_occ": "0.4",
+    "B_base_occ": "0.1"
+  },
+  "horse": {
+    "A_top_occ": "1.6",
+    "B_base_occ": "0.4"
+  },
+  "tiger_girl": {
+    "A_top_occ": "0.2",
+    "B_base_occ": "0.2"
+  },
+  "police_woman": {
+    "A_top_occ": "0.8",
+    "B_base_occ": "0.1"
+  },
+  "robot": {
+    "A_top_occ": "inf",
+    "B_base_occ": "0.05"
+  }
+}
