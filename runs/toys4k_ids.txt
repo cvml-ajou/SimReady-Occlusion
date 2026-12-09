@@ -1,0 +1,65 @@
+# Toys4K object IDs used in this study (60 curated objects).
+# The meshes are not included in this repository; see "Datasets" in README.md.
+# Place each mesh at runs/toys4k/<id>.ply and run scripts/toys4k_pipeline.py.
+# 58 objects form the benchmark (runs/toys4k_bench). elephant_000 and pig_001 were dropped during curation
+# (no upright pose was selected; "chosen": null in runs/toys4k_curation.json).
+cat_000
+cat_003
+cat_005
+cat_006
+cat_008
+dinosaur_000
+dinosaur_001
+dinosaur_002
+dinosaur_004
+dog_000
+dog_001
+dog_004
+dog_005
+dog_007
+dragon_000
+dragon_001
+dragon_002
+dragon_003
+elephant_000
+elephant_001
+elephant_002
+elephant_003
+fox_000
+fox_001
+fox_002
+fox_003
+giraffe_000
+giraffe_001
+giraffe_002
+giraffe_003
+horse_000
+horse_003
+horse_004
+lion_000
+lion_003
+lion_006
+monkey_000
+monkey_001
+monkey_002
+monkey_003
+panda_000
+panda_001
+panda_003
+panda_005
+penguin_000
+penguin_001
+penguin_002
+penguin_003
+pig_000
+pig_001
+pig_002
+pig_003
+robot_000
+robot_001
+robot_002
+robot_003
+sheep_000
+sheep_001
+sheep_002
+sheep_003

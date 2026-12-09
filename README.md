@@ -16,7 +16,7 @@ Total visibility is held fixed, so only *support visibility* changes. Each recon
 
 This repository contains:
 
-- **Benchmark**: occlusion-controlled inputs and reconstructions for four ground-truth datasets (Google Scanned Objects, Amazon Berkeley Objects, legged objects from Objaverse, Toys4K; 272 objects in total).
+- **Benchmark**: the study uses four ground-truth datasets (Google Scanned Objects, Amazon Berkeley Objects, legged objects from Objaverse, Toys4K; 272 objects in total). Occlusion-controlled inputs and reconstructions are included for the first three. Toys4K assets are not redistributed (see "Datasets"), but its result files are included.
 - **Physics evaluation**: static stability margin and push-test topple threshold, measured against the ground truth (over-stable, under-stable, threshold mismatch).
 - **Baselines**: TripoSR as the reconstruction backbone and Amodal3R as an amodal-completion baseline.
 - **Physics-aware support repair**: sample structural support candidates, score each one in simulation, and select one with a per-object image-consistency term, so the asset behaves like the real object rather than merely standing.
@@ -27,8 +27,9 @@ This repository contains:
 ```
 scripts/            data preparation, reconstruction drivers, physics evaluation, support repair, figures
 runs/
-  gso/ abo/ legged/ toys4k/        ground-truth source assets (third-party, see "Datasets")
-  gso_bench/ abo_bench/ legged_bench/ toys4k_bench/
+  gso/ abo/ legged/                ground-truth source assets (third-party, see "Datasets")
+  toys4k_ids.txt                   Toys4K object IDs (assets not included, see "Datasets")
+  gso_bench/ abo_bench/ legged_bench/
                     one folder per object:
                       gt.obj                normalized ground-truth mesh
                       input.png             unoccluded front view
@@ -79,7 +80,7 @@ The scripts set an absolute `ROOT` path near the top of each file (pipeline driv
 
 ## Usage
 
-All reconstructions and result files are already included in `runs/`, so steps 2 and 3 can be run directly without a GPU.
+Reconstructions for GSO, ABO and the legged objects, and the result files for all four datasets, are included in `runs/`, so steps 2 and 3 can be run directly without a GPU for those three datasets. Toys4K needs its benchmark built first (step 1).
 
 **1. Build the benchmark** (GPU for TripoSR; re-running regenerates the reconstructions from scratch)
 
@@ -91,7 +92,7 @@ python scripts/run_gso_sweep.py             # occlusion-strength sweep (base fra
 
 python scripts/download_legged.py && python scripts/legged_pipeline.py   # Objaverse legged objects
 python scripts/abo_pipeline.py              # ABO (GLB files in runs/abo)
-python scripts/toys4k_pipeline.py           # Toys4K (PLY files in runs/toys4k)
+python scripts/toys4k_pipeline.py           # Toys4K (PLY meshes in runs/toys4k, obtained separately; see "Datasets")
 
 conda run -n amodal3r python scripts/run_amodal3r_bench.py              # Amodal3R baseline
 ```
@@ -100,7 +101,7 @@ conda run -n amodal3r python scripts/run_amodal3r_bench.py              # Amodal
 
 ```bash
 python scripts/eval_gso.py
-python scripts/eval_bench.py abo_bench      # or legged_bench / toys4k_bench
+python scripts/eval_bench.py abo_bench      # or legged_bench (toys4k_bench after step 1)
 python scripts/eval_gso_sweep.py
 python scripts/eval_precarious_strongpush.py
 python scripts/eval_amodal3r.py
@@ -109,7 +110,7 @@ python scripts/eval_amodal3r.py
 **3. Physics-aware support repair** (CPU)
 
 ```bash
-python scripts/p2_sample.py gso             # gso | abo | legged | toys4k: generate and score candidates
+python scripts/p2_sample.py gso             # gso | abo | legged | toys4k (after step 1): generate and score candidates
 python scripts/p2_select.py                 # selection rules (v1)
 python scripts/p2_select_v2.py              # image-consistency selection (v2); add `lam_sweep` to sweep lambda
 ```
@@ -137,7 +138,13 @@ The ground-truth assets in `runs/` come from public datasets and remain under th
 | `runs/gso/` | Google Scanned Objects (ICRA 2022), downloaded from Gazebo Fuel by `scripts/download_gso.py` | CC BY 4.0 |
 | `runs/abo/` | [Amazon Berkeley Objects](https://amazon-berkeley-objects.s3.amazonaws.com/index.html) | CC BY-NC 4.0 |
 | `runs/legged/` | [Objaverse](https://objaverse.allenai.org/) (LVIS-annotated subset) | ODC-By 1.0; each object keeps its own Creative Commons license (look up by UID in `runs/legged_meta.json`) |
-| `runs/toys4k/` | Toys4K ("Using Shape to Categorize: Low-Shot Learning with an Explicit Shape Bias", CVPR 2021) | see the original dataset terms |
+| `runs/toys4k/` (not included) | Toys4K ("Using Shape to Categorize: Low-Shot Learning with an Explicit Shape Bias", CVPR 2021), [access by request](https://github.com/rehg-lab/lowshot-shapebias/tree/main/toys4k) | each object keeps its own Creative Commons license (from CC0 to CC BY-NC-SA) |
+
+Toys4K is distributed by its authors through an access request, and its objects carry mixed per-object licenses. This repository therefore does not include the Toys4K meshes or the benchmark files built from them (`runs/toys4k/`, `runs/toys4k_bench/`). The result files (`toys4k_eval.json`, `p2_candidates_toys4k.json`, `toys4k_curation.json`) are included. To rebuild the Toys4K benchmark:
+
+1. Request access to Toys4K from its authors and accept their terms of use.
+2. Convert each object listed in `runs/toys4k_ids.txt` to a PLY mesh at `runs/toys4k/<id>.ply`.
+3. Run `python scripts/toys4k_pipeline.py`.
 
 ## License
 

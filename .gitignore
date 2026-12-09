@@ -1,1 +1,5 @@
 .env
+
+# Toys4K assets are not redistributed (see "Datasets" in README.md)
+runs/toys4k/
+runs/toys4k_bench/
