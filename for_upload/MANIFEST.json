@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "program_name_ko": "물리 시뮬레이션 기반 가림 객체의 3차원 지지구조 보정 및 평가 프로그램",
+  "description_ko": "직접 구성한 핵심 구현 3개 파일의 업로드용 사본과 원본 대조 정보. 외부 모델 소스, 가중치, 데이터셋 및 실행 결과는 포함하지 않음.",
+  "execution_disabled": true,
+  "line_count_convention": "Number of LF bytes, equivalent to wc -l; includes blank and comment lines.",
+  "code_totals": {
+    "file_count": 3,
+    "source_lines": 730,
+    "source_bytes": 27182,
+    "upload_lines": 739,
+    "upload_bytes": 27623
+  },
+  "verification": {
+    "python_syntax_valid": true,
+    "execution_and_import_blocked_before_imports": true,
+    "only_documented_edits_applied": true,
+    "original_files_unchanged": true
+  },
+  "files": [
+    {
+      "upload_file": "make_occluded_inputs.py",
+      "source_file": "scripts/make_occluded_inputs.py",
+      "purpose_ko": "동일 가림 면적의 상단·하단 가림 이미지 생성",
+      "source": {
+        "lines": 83,
+        "bytes": 3016,
+        "sha256": "cc40a6dd7d6f0c0a1b5544a0d22642c35008802f95620361c94247a35bbf49d4"
+      },
+      "upload": {
+        "lines": 86,
+        "bytes": 3159,
+        "sha256": "e84c45ca13c83f3700fb3354d45eaf592dfd629df9f3a10a9b85e739898ce752"
+      },
+      "edits": [
+        {
+          "kind": "insert_execution_blocker",
+          "after_original_line": 15,
+          "inserted_lines": 3,
+          "text": "# UPLOAD_ONLY: execution intentionally disabled in this submission copy.\nraise RuntimeError(\"UPLOAD_ONLY: execution intentionally disabled.\")\n\n"
+        }
+      ]
+    },
+    {
+      "upload_file": "p2_sample.py",
+      "source_file": "scripts/p2_sample.py",
+      "purpose_ko": "하단 지지구조 후보 생성 및 물리 시뮬레이션 평가",
+      "source": {
+        "lines": 277,
+        "bytes": 10128,
+        "sha256": "efe154bb42b4836abc69c8467e2d636e6cec4568b8d83d7f3f4e6d7a349ad9ff"
+      },
+      "upload": {
+        "lines": 280,
+        "bytes": 10277,
+        "sha256": "e08cc0553740445da068bf7588120b0b319073488d32be4ff28176cedf9cb4f7"
+      },
+      "edits": [
+        {
+          "kind": "insert_execution_blocker",
+          "after_original_line": 20,
+          "inserted_lines": 3,
+          "text": "# UPLOAD_ONLY: execution intentionally disabled in this submission copy.\nraise RuntimeError(\"UPLOAD_ONLY: execution intentionally disabled.\")\n\n"
+        },
+        {
+          "kind": "replace_local_project_root",
+          "original": "ROOT = '/ssd/shpark/01_sim-occ'",
+          "replacement": "ROOT = '__UPLOAD_ONLY_PROJECT_ROOT__'"
+        }
+      ]
+    },
+    {
+      "upload_file": "p2_select_v2.py",
+      "source_file": "scripts/p2_select_v2.py",
+      "purpose_ko": "영상 실루엣 외삽 및 물리 지표를 결합한 후보 선택",
+      "source": {
+        "lines": 370,
+        "bytes": 14038,
+        "sha256": "989ba5231d7f87a1bfffa7ad27348265386f1cedc7515ee63ceebbbe0270f371"
+      },
+      "upload": {
+        "lines": 373,
+        "bytes": 14187,
+        "sha256": "175eb0193bccc70469ffaabfc9bbba0a3e3cc2fbccdab4337e56bf6cf43c731c"
+      },
+      "edits": [
+        {
+          "kind": "insert_execution_blocker",
+          "after_original_line": 19,
+          "inserted_lines": 3,
+          "text": "# UPLOAD_ONLY: execution intentionally disabled in this submission copy.\nraise RuntimeError(\"UPLOAD_ONLY: execution intentionally disabled.\")\n\n"
+        },
+        {
+          "kind": "replace_local_project_root",
+          "original": "ROOT = '/ssd/shpark/01_sim-occ'",
+          "replacement": "ROOT = '__UPLOAD_ONLY_PROJECT_ROOT__'"
+        }
+      ]
+    }
+  ]
+}

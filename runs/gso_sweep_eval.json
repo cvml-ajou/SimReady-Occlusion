@@ -1,0 +1,1646 @@
+{
+ "aggregate": {
+  "A_top_f010": {
+   "n": 90,
+   "mean_thr_mismatch": 0.88,
+   "over_stable_margin_pct": 22.2
+  },
+  "B_base_f010": {
+   "n": 90,
+   "mean_thr_mismatch": 0.37,
+   "over_stable_margin_pct": 35.6
+  },
+  "A_top_f040": {
+   "n": 90,
+   "mean_thr_mismatch": 1.12,
+   "over_stable_margin_pct": 16.7
+  },
+  "B_base_f040": {
+   "n": 90,
+   "mean_thr_mismatch": 0.21,
+   "over_stable_margin_pct": 27.8
+  }
+ },
+ "per_object": {
+  "Reef_Star_Cushion_Flipflops_Size_8_Black": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.20202977763884908
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.28714654890829205
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.274649478528082
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.3023498692175448
+   }
+  },
+  "Remington_TStudio_Hair_Dryer": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.6235284576526947
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.03440482628278483
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.4215900542689764
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.3393792023812193
+   }
+  },
+  "Retail_Leadership_Summit": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.3159944420235799
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.10135789878442616
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.07772442321888055
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.10866931836931122
+   }
+  },
+  "Retail_Leadership_Summit_eCT3zqHYIkX": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.6239301315565658
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.13815392320257644
+   },
+   "A_top_f040": {
+    "thr_idx": 5,
+    "margin": -0.3680760907321998
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.06309593241763568
+   }
+  },
+  "Retail_Leadership_Summit_tQFCizMt6g0": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.4803709155212789
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.31616186958537895
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.5656446999420771
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.2659898640809745
+   }
+  },
+  "Rexy_Glove_Heavy_Duty_Gloves_Medium": {
+   "A_top_f010": {
+    "thr_idx": 5,
+    "margin": -0.6761041322066125
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.5106477218309536
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": null
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.08031529302034052
+   }
+  },
+  "Rexy_Glove_Heavy_Duty_Large": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.25656927025064646
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.15210622835173457
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.350292414855204
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.09194463317478552
+   }
+  },
+  "Room_Essentials_Bowl_Turquiose": {
+   "A_top_f010": {
+    "thr_idx": 5,
+    "margin": 0.05037193725538354
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.07164605356583509
+   },
+   "A_top_f040": {
+    "thr_idx": 0,
+    "margin": -0.0898399937994371
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.18148632532605333
+   }
+  },
+  "Room_Essentials_Dish_Drainer_Collapsible_White": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.4869603452575187
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.31108842888799837
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.4202382933447783
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.38577068132041575
+   }
+  },
+  "Room_Essentials_Fabric_Cube_Lavender": {
+   "A_top_f010": {
+    "thr_idx": 0,
+    "margin": -0.3800749340912422
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.8010275485257284
+   },
+   "A_top_f040": {
+    "thr_idx": 0,
+    "margin": -0.30332583533874014
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.3731740939612416
+   }
+  },
+  "Room_Essentials_Kitchen_Towels_16_x_26_2_count": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.0973538361987626
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.08493679300492782
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": 0.06376305705088912
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.0717466400915645
+   }
+  },
+  "Room_Essentials_Mug_White_Yellow": {
+   "A_top_f010": {
+    "thr_idx": 5,
+    "margin": 0.06459811778969751
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.4031185763224729
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.07384750821186997
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.325940091581203
+   }
+  },
+  "Room_Essentials_Salad_Plate_Turquoise": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.8576461042244302
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.6312804335240593
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.8510304878649592
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.32622770257442807
+   }
+  },
+  "Rubbermaid_Large_Drainer": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.06186220612920538
+   },
+   "B_base_f010": {
+    "thr_idx": 5,
+    "margin": -0.12655616600583344
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.8725564192060632
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.2843751064110918
+   }
+  },
+  "SANDWICH_MEAL": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.10457872226654574
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.31868572168407344
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.07393153116534977
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.3476466166514096
+   }
+  },
+  "SAPPHIRE_R7_260X_OC": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.8641390355419428
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.6641948894181716
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": 0.6936898593134047
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.6354629002359238
+   }
+  },
+  "SHAPE_MATCHING": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.6286495231180179
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.29939035192250446
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.2443407901042831
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.20921892883306525
+   }
+  },
+  "SHAPE_MATCHING_NxacpAY9jDt": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.03848233314618403
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.05830442356615358
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.283967839850283
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.15049139632015684
+   }
+  },
+  "SHAPE_SORTER": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.26841997271123436
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.05745878188605823
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.27353363018011906
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.10411432000251972
+   }
+  },
+  "SORTING_BUS": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.7838261328462295
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.3937062863168243
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.7121723962262843
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.26028389627415743
+   }
+  },
+  "SORTING_TRAIN": {
+   "A_top_f010": {
+    "thr_idx": 0,
+    "margin": -0.19749513606373956
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.16837576715931515
+   },
+   "A_top_f040": {
+    "thr_idx": 0,
+    "margin": -0.14103376486337402
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.18230435853505972
+   }
+  },
+  "STACKING_BEAR": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.6076845229772272
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.6721813423115875
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.23681989892676641
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.07660572576465735
+   }
+  },
+  "STACKING_BEAR_V04KKgGBn2A": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.33652659778258914
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.35004794234927256
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.38377460082787446
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.05929228850484091
+   }
+  },
+  "STACKING_RING": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.7830605631190338
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.7244872610278873
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": 0.014023527572202947
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.09199966906649396
+   }
+  },
+  "STEAK_SET": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.01759380340520115
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.3062715358808355
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.15224142885508402
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.2345145248120801
+   }
+  },
+  "Sapota_Threshold_4_Ceramic_Round_Planter_Red": {
+   "A_top_f010": {
+    "thr_idx": 5,
+    "margin": 0.03909569358392264
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.3434941490235565
+   },
+   "A_top_f040": {
+    "thr_idx": 0,
+    "margin": -0.22991432576935816
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.7914112179551549
+   }
+  },
+  "Schleich_African_Black_Rhino": {
+   "A_top_f010": {
+    "thr_idx": 0,
+    "margin": -0.16490141289018026
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.20401746886768735
+   },
+   "A_top_f040": {
+    "thr_idx": 0,
+    "margin": -0.023324711546262755
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.1884808957414622
+   }
+  },
+  "Schleich_Allosaurus": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.010065776382206468
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.08713161787658132
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.11571934027655578
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.565391160777269
+   }
+  },
+  "Schleich_Bald_Eagle": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.23539128878744373
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.10868084401111851
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.3946182566573457
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.08934070895093339
+   }
+  },
+  "Schleich_Hereford_Bull": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.3879046997049722
+   },
+   "B_base_f010": {
+    "thr_idx": 0,
+    "margin": -0.1612768850232921
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.3528864364145712
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.2507955588998561
+   }
+  },
+  "Schleich_Lion_Action_Figure": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.028808906848931806
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.05567593014932846
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.009858131489812494
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.0697159638542659
+   }
+  },
+  "Schleich_S_Bayala_Unicorn_70432": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.08486125056788935
+   },
+   "B_base_f010": {
+    "thr_idx": 0,
+    "margin": -0.34798890345989747
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.23388187010966668
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.5153450435261873
+   }
+  },
+  "Schleich_Spinosaurus_Action_Figure": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.6926798836286885
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.42507455360632496
+   },
+   "A_top_f040": {
+    "thr_idx": 0,
+    "margin": -0.3367356573698592
+   },
+   "B_base_f040": {
+    "thr_idx": 0,
+    "margin": -0.1582314987751899
+   }
+  },
+  "Schleich_Therizinosaurus_ln9cruulPqc": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.135590591157256
+   },
+   "B_base_f010": {
+    "thr_idx": 0,
+    "margin": 0.06992131488938719
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.003039055841840131
+   },
+   "B_base_f040": {
+    "thr_idx": 5,
+    "margin": 0.13665431885294274
+   }
+  },
+  "Sea_to_Summit_Xl_Bowl": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.16114299643935404
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.15756985010401836
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": 0.20684906731854447
+   },
+   "B_base_f040": {
+    "thr_idx": 5,
+    "margin": 0.053807401984445655
+   }
+  },
+  "Shark": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.19136064163750757
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.1217559414142347
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.7271139910475383
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.09739279147739874
+   }
+  },
+  "Shaxon_100_Molded_Category_6_RJ45RJ45_Shielded_Patch_Cord_White": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.32614167423334045
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.11310032297250024
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.5083290693932979
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.18872685395215252
+   }
+  },
+  "Shurtape_30_Day_Removal_UV_Delct_15": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.3103641693460109
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.28852791352737905
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.7177534437214749
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.056129370807183734
+   }
+  },
+  "Shurtape_Gaffers_Tape_Silver_2_x_60_yd": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.30830378742323716
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.299194327811035
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.7118565408270925
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.050128836158910936
+   }
+  },
+  "Shurtape_Tape_Purple_CP28": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.2677464583992565
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.1849808021839722
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.7398031142646051
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.09003565723812626
+   }
+  },
+  "Smith_Hawken_Woven_BasketTray_Organizer_with_3_Compartments_95_x_9_x_13": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.15447855667236493
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.2493980921807415
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.0972623650827758
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.016352438791128212
+   }
+  },
+  "Sonny_School_Bus": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.025726667917095786
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.11061612626390833
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": 0.12401913679636076
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.04978314043094559
+   }
+  },
+  "Sootheze_Cold_Therapy_Elephant": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.08237574251562853
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.19867815850281026
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.4845895919384307
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.3664224523017065
+   }
+  },
+  "Sootheze_Toasty_Orca": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.43255390924765685
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.03308660207653657
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.28684989623381446
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.1889216497210466
+   }
+  },
+  "Spritz_Easter_Basket_Plastic_Teal": {
+   "A_top_f010": {
+    "thr_idx": 0,
+    "margin": -0.054072579368213795
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.10395786913503544
+   },
+   "A_top_f040": {
+    "thr_idx": 3,
+    "margin": -0.01682717591555369
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.2546678889854238
+   }
+  },
+  "Squirrel": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.2940004219398809
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.10418729209547013
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.7213391358283263
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.2544702466976483
+   }
+  },
+  "Sterilite_Caddy_Blue_Sky_17_58_x_12_58_x_9_14": {
+   "A_top_f010": {
+    "thr_idx": 0,
+    "margin": -0.042166832513706204
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.08121651984474623
+   },
+   "A_top_f040": {
+    "thr_idx": 0,
+    "margin": -0.0380536511804376
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.09997452317860923
+   }
+  },
+  "Sushi_Mat": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": null
+   },
+   "B_base_f010": {
+    "thr_idx": 4,
+    "margin": -0.023503896139674428
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.38905960197604944
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": null
+   }
+  },
+  "TABLEWARE_SET": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.24850043093637342
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.22100243106340298
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.3052899422567868
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.3216961952793765
+   }
+  },
+  "TABLEWARE_SET_5CHkPjjxVpp": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.289222594881456
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.18104064190028873
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.4382230151381107
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.04575393486435185
+   }
+  },
+  "TABLEWARE_SET_5ww1UFLuCJG": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.010898845450701704
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.11014885613642654
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": 0.13609287580573734
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.2721069152914349
+   }
+  },
+  "TEA_SET": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.1767107204066055
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.17121917591638927
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.1718028747345227
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.16153146225355366
+   }
+  },
+  "TWISTED_PUZZLE": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.2841291921564718
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.029339394032544236
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": 0.3791317606673362
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.29066789319581876
+   }
+  },
+  "TWISTED_PUZZLE_twb4AyFtu8Q": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.6882925478562797
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.33938893472086307
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": 0.03628305216226988
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.8894104734006312
+   }
+  },
+  "TWIST_SHAPE": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.400089575773444
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.1432890963028404
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.03643591614553446
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.3202572513821761
+   }
+  },
+  "Tag_Dishtowel_18_x_26": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.03419912641373819
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.0150833335627782
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.07604503113036494
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.2919151706563475
+   }
+  },
+  "Tag_Dishtowel_Basket_Weave_Red_18_x_26": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.1375008909930237
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.06714615141179317
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": 0.0023663162114226214
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.0007046791736488064
+   }
+  },
+  "Tag_Dishtowel_Dobby_Stripe_Blue_18_x_26": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.33626441997171996
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.09740036345919147
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.22532333864822465
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.14937674896720016
+   }
+  },
+  "Tag_Dishtowel_Green": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.01582364609122977
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.017482357956663013
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.6292984237095224
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.036451932256776697
+   }
+  },
+  "Tag_Dishtowel_Waffle_Gray_Checks_18_x_26": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.33867121989504
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.10538152754195115
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.34213302508624654
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.26212284905584987
+   }
+  },
+  "Target_Basket_Medium": {
+   "A_top_f010": {
+    "thr_idx": 0,
+    "margin": -0.03183611131372152
+   },
+   "B_base_f010": {
+    "thr_idx": 3,
+    "margin": 0.012701782164299439
+   },
+   "A_top_f040": {
+    "thr_idx": 0,
+    "margin": -0.007545145139116522
+   },
+   "B_base_f040": {
+    "thr_idx": 0,
+    "margin": -0.07191974899759014
+   }
+  },
+  "Threshold_Bamboo_Ceramic_Soap_Dish": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.2527569030265673
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.013283404512466039
+   },
+   "A_top_f040": {
+    "thr_idx": 5,
+    "margin": 0.21040626736700174
+   },
+   "B_base_f040": {
+    "thr_idx": 5,
+    "margin": -0.22273268932848767
+   }
+  },
+  "Threshold_Basket_Natural_Finish_Fabric_Liner_Small": {
+   "A_top_f010": {
+    "thr_idx": 0,
+    "margin": -0.09687093198649704
+   },
+   "B_base_f010": {
+    "thr_idx": 3,
+    "margin": -0.01811510767166646
+   },
+   "A_top_f040": {
+    "thr_idx": 0,
+    "margin": -0.054416532671938876
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.016940809263135955
+   }
+  },
+  "Threshold_Bead_Cereal_Bowl_White": {
+   "A_top_f010": {
+    "thr_idx": 0,
+    "margin": -0.20396272485170697
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.18960684798705177
+   },
+   "A_top_f040": {
+    "thr_idx": 0,
+    "margin": -0.05952257730154533
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.1543028571791833
+   }
+  },
+  "Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.549997016897627
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.7709338412680716
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.6178685060070198
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.1838660823011105
+   }
+  },
+  "Threshold_Dinner_Plate_Square_Rim_White_Porcelain": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.07398567388642824
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.1067179518688221
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": 0.03496634026098112
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.17644108353526614
+   }
+  },
+  "Threshold_Hand_Towel_Blue_Medallion_16_x_27": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.34389964101853854
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.10209557473344921
+   },
+   "A_top_f040": {
+    "thr_idx": 0,
+    "margin": -0.1427675241535253
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.06534875395382173
+   }
+  },
+  "Threshold_Performance_Bath_Sheet_Sandoval_Blue_33_x_63": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.08560333664843972
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.12578098762449375
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.41913033342563394
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.06164188633294229
+   }
+  },
+  "Threshold_Porcelain_Coffee_Mug_All_Over_Bead_White": {
+   "A_top_f010": {
+    "thr_idx": 4,
+    "margin": 0.05608505920758579
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.36601740844683217
+   },
+   "A_top_f040": {
+    "thr_idx": 0,
+    "margin": -0.1055061765821273
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.01439346893689441
+   }
+  },
+  "Threshold_Porcelain_Pitcher_White": {
+   "A_top_f010": {
+    "thr_idx": 5,
+    "margin": -0.11334836520414518
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.4476588909964487
+   },
+   "A_top_f040": {
+    "thr_idx": 0,
+    "margin": -0.09180858698917256
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.21553353986044663
+   }
+  },
+  "Threshold_Porcelain_Serving_Bowl_Coupe_White": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.10586882104648604
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.35934910293142047
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": 0.09413888195298974
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.1947898149296018
+   }
+  },
+  "Threshold_Porcelain_Spoon_Rest_White": {
+   "A_top_f010": {
+    "thr_idx": 5,
+    "margin": -0.37557086809455864
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.12210907233900038
+   },
+   "A_top_f040": {
+    "thr_idx": 5,
+    "margin": -0.3958226834904364
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.08947452764117964
+   }
+  },
+  "Threshold_Porcelain_Teapot_White": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.15652289199832567
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.28961507109425905
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": 0.07772303919890182
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.5959176871066011
+   }
+  },
+  "Threshold_Ramekin_White_Porcelain": {
+   "A_top_f010": {
+    "thr_idx": 0,
+    "margin": -0.045214641383213315
+   },
+   "B_base_f010": {
+    "thr_idx": 4,
+    "margin": 0.024820289246031746
+   },
+   "A_top_f040": {
+    "thr_idx": 0,
+    "margin": -0.18927573791524624
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.01169626264270843
+   }
+  },
+  "Threshold_Salad_Plate_Square_Rim_Porcelain": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.03493855999541718
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.07325590464787597
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": 0.0927662646806529
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.30549025355889925
+   }
+  },
+  "Threshold_Textured_Damask_Bath_Towel_Pink": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.13452744290021762
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.05373375366567999
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": 0.2663361987417748
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.036325800403770786
+   }
+  },
+  "Threshold_Tray_Rectangle_Porcelain": {
+   "A_top_f010": {
+    "thr_idx": 5,
+    "margin": -0.09625967274062187
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.1699422311548178
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.3675841169961072
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.32249985884293186
+   }
+  },
+  "Top_Paw_Dog_Bow_Bone_Ceramic_13_fl_oz_total": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.03981928784402578
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.30745013646146985
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.062376720579819626
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.12491244482248141
+   }
+  },
+  "Top_Paw_Dog_Bowl_Blue_Paw_Bone_Ceramic_25_fl_oz_total": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.28572315931910136
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.41378357317876807
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.37447009292950817
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.3680600431224446
+   }
+  },
+  "Toys_R_Us_Treat_Dispenser_Smart_Puzzle_Foobler": {
+   "A_top_f010": {
+    "thr_idx": 0,
+    "margin": -0.10325936289412412
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.6373698552369845
+   },
+   "A_top_f040": {
+    "thr_idx": 5,
+    "margin": -0.02701772770615459
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.22964228910132967
+   }
+  },
+  "Toysmith_Windem_Up_Flippin_Animals_Dog": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.1876701801388746
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.5873116151126022
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.4213181967053765
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.13540586792861892
+   }
+  },
+  "TriStar_Products_PPC_Power_Pressure_Cooker_XL_in_Black": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.40506795071871776
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.22331628883525154
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.5353963240474643
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.24136426617927242
+   }
+  },
+  "Ubisoft_RockSmith_Real_Tone_Cable_Xbox_360": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.35143195039661673
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.7111849223772251
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.31228113540767033
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.33926038331484676
+   }
+  },
+  "Utana_5_Porcelain_Ramekin_Large": {
+   "A_top_f010": {
+    "thr_idx": 0,
+    "margin": -0.05191746673394089
+   },
+   "B_base_f010": {
+    "thr_idx": 4,
+    "margin": 0.08303093163727807
+   },
+   "A_top_f040": {
+    "thr_idx": 0,
+    "margin": -0.20004438183283155
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.19108526744017842
+   }
+  },
+  "VEGETABLE_GARDEN": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.20670740982581845
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.15054453544778754
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": 0.33155405577742575
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.9736775714119233
+   }
+  },
+  "Victor_Reversible_Bookend": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": -0.09216874857128464
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.5277381151173908
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.6935642471488063
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": 0.3785290584387997
+   }
+  },
+  "Vtech_Cruise_Learn_Car_25_Years": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.04455306901107036
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.2795109294665257
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.2547620648010707
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.3126635515303392
+   }
+  },
+  "Vtech_Roll_Learn_Turtle": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.19042919926741747
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.36982135226801677
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": 0.16739123872300635
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.0701319211365965
+   }
+  },
+  "Vtech_Stack_Sing_Rings_636_Months": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.030422488456072212
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": 0.7533057824882191
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": 0.10743522559556301
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.09818487946044029
+   }
+  },
+  "Weisshai_Great_White_Shark": {
+   "A_top_f010": {
+    "thr_idx": 6,
+    "margin": 0.045748957570126945
+   },
+   "B_base_f010": {
+    "thr_idx": 6,
+    "margin": -0.07215615948696
+   },
+   "A_top_f040": {
+    "thr_idx": 6,
+    "margin": -0.02280995711135436
+   },
+   "B_base_f040": {
+    "thr_idx": 6,
+    "margin": -0.09222031178331311
+   }
+  }
+ }
+}

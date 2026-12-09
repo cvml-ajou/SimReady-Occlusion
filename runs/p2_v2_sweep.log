@@ -1,0 +1,54 @@
+gso features 10/90
+gso features 20/90
+gso features 30/90
+gso features 40/90
+gso features 50/90
+gso features 60/90
+gso features 70/90
+gso features 80/90
+gso features 90/90
+gso features done (90)
+abo features 10/60
+abo features 20/60
+abo features 30/60
+abo features 40/60
+abo features 50/60
+abo features 60/60
+abo features done (60)
+legged features 10/64
+legged features 20/64
+legged features 30/64
+legged features 40/64
+legged features 50/64
+legged features 60/64
+legged features done (64)
+toys4k features 10/58
+toys4k features 20/58
+toys4k features 30/58
+toys4k features 40/58
+toys4k features 50/58
+toys4k features done (58)
+
+##### LAM=0.25
+gso      {'prior': {'n': 90, 'thr_mismatch': 0.07, 'over_stable_pct': 52.2, 'under_stable_n': 0}, 'prior_v2': {'n': 90, 'thr_mismatch': 0.07, 'over_stable_pct': 52.2, 'under_stable_n': 0}, 'prior_v2b': {'n': 90, 'thr_mismatch': 0.07, 'over_stable_pct': 38.9, 'under_stable_n': 0}, 'oracle': {'n': 90, 'thr_mismatch': 0.04, 'over_stable_pct': 38.9, 'under_stable_n': 1}, 'fixed:raw': {'n': 90, 'thr_mismatch': 0.32, 'over_stable_pct': 35.6, 'under_stable_n': 8}}
+abo      {'prior': {'n': 60, 'thr_mismatch': 0.23, 'over_stable_pct': 20.0, 'under_stable_n': 4}, 'prior_v2': {'n': 60, 'thr_mismatch': 0.23, 'over_stable_pct': 18.3, 'under_stable_n': 4}, 'prior_v2b': {'n': 60, 'thr_mismatch': 0.23, 'over_stable_pct': 10.0, 'under_stable_n': 4}, 'oracle': {'n': 60, 'thr_mismatch': 0.23, 'over_stable_pct': 8.3, 'under_stable_n': 4}, 'fixed:raw': {'n': 60, 'thr_mismatch': 0.77, 'over_stable_pct': 1.7, 'under_stable_n': 12}}
+legged   {'prior': {'n': 64, 'thr_mismatch': 0.25, 'over_stable_pct': 40.6, 'under_stable_n': 5}, 'prior_v2': {'n': 64, 'thr_mismatch': 0.25, 'over_stable_pct': 34.4, 'under_stable_n': 5}, 'prior_v2b': {'n': 64, 'thr_mismatch': 0.25, 'over_stable_pct': 29.7, 'under_stable_n': 5}, 'oracle': {'n': 64, 'thr_mismatch': 0.19, 'over_stable_pct': 28.1, 'under_stable_n': 5}, 'fixed:raw': {'n': 64, 'thr_mismatch': 1.97, 'over_stable_pct': 12.5, 'under_stable_n': 25}}
+toys4k   {'prior': {'n': 58, 'thr_mismatch': 0.81, 'over_stable_pct': 51.7, 'under_stable_n': 7}, 'prior_v2': {'n': 58, 'thr_mismatch': 0.84, 'over_stable_pct': 50.0, 'under_stable_n': 8}, 'prior_v2b': {'n': 58, 'thr_mismatch': 0.79, 'over_stable_pct': 56.9, 'under_stable_n': 6}, 'oracle': {'n': 58, 'thr_mismatch': 0.52, 'over_stable_pct': 44.8, 'under_stable_n': 8}, 'fixed:raw': {'n': 58, 'thr_mismatch': 2.24, 'over_stable_pct': 27.6, 'under_stable_n': 29}}
+
+##### LAM=0.5
+gso      {'prior': {'n': 90, 'thr_mismatch': 0.07, 'over_stable_pct': 52.2, 'under_stable_n': 0}, 'prior_v2': {'n': 90, 'thr_mismatch': 0.08, 'over_stable_pct': 47.8, 'under_stable_n': 1}, 'prior_v2b': {'n': 90, 'thr_mismatch': 0.08, 'over_stable_pct': 38.9, 'under_stable_n': 1}, 'oracle': {'n': 90, 'thr_mismatch': 0.04, 'over_stable_pct': 38.9, 'under_stable_n': 1}, 'fixed:raw': {'n': 90, 'thr_mismatch': 0.32, 'over_stable_pct': 35.6, 'under_stable_n': 8}}
+abo      {'prior': {'n': 60, 'thr_mismatch': 0.23, 'over_stable_pct': 20.0, 'under_stable_n': 4}, 'prior_v2': {'n': 60, 'thr_mismatch': 0.23, 'over_stable_pct': 18.3, 'under_stable_n': 4}, 'prior_v2b': {'n': 60, 'thr_mismatch': 0.23, 'over_stable_pct': 10.0, 'under_stable_n': 4}, 'oracle': {'n': 60, 'thr_mismatch': 0.23, 'over_stable_pct': 8.3, 'under_stable_n': 4}, 'fixed:raw': {'n': 60, 'thr_mismatch': 0.77, 'over_stable_pct': 1.7, 'under_stable_n': 12}}
+legged   {'prior': {'n': 64, 'thr_mismatch': 0.25, 'over_stable_pct': 40.6, 'under_stable_n': 5}, 'prior_v2': {'n': 64, 'thr_mismatch': 0.28, 'over_stable_pct': 34.4, 'under_stable_n': 6}, 'prior_v2b': {'n': 64, 'thr_mismatch': 0.28, 'over_stable_pct': 29.7, 'under_stable_n': 6}, 'oracle': {'n': 64, 'thr_mismatch': 0.19, 'over_stable_pct': 28.1, 'under_stable_n': 5}, 'fixed:raw': {'n': 64, 'thr_mismatch': 1.97, 'over_stable_pct': 12.5, 'under_stable_n': 25}}
+toys4k   {'prior': {'n': 58, 'thr_mismatch': 0.81, 'over_stable_pct': 51.7, 'under_stable_n': 7}, 'prior_v2': {'n': 58, 'thr_mismatch': 0.83, 'over_stable_pct': 50.0, 'under_stable_n': 9}, 'prior_v2b': {'n': 58, 'thr_mismatch': 0.81, 'over_stable_pct': 56.9, 'under_stable_n': 8}, 'oracle': {'n': 58, 'thr_mismatch': 0.52, 'over_stable_pct': 44.8, 'under_stable_n': 8}, 'fixed:raw': {'n': 58, 'thr_mismatch': 2.24, 'over_stable_pct': 27.6, 'under_stable_n': 29}}
+
+##### LAM=1.0
+gso      {'prior': {'n': 90, 'thr_mismatch': 0.07, 'over_stable_pct': 52.2, 'under_stable_n': 0}, 'prior_v2': {'n': 90, 'thr_mismatch': 0.09, 'over_stable_pct': 50.0, 'under_stable_n': 2}, 'prior_v2b': {'n': 90, 'thr_mismatch': 0.08, 'over_stable_pct': 38.9, 'under_stable_n': 1}, 'oracle': {'n': 90, 'thr_mismatch': 0.04, 'over_stable_pct': 38.9, 'under_stable_n': 1}, 'fixed:raw': {'n': 90, 'thr_mismatch': 0.32, 'over_stable_pct': 35.6, 'under_stable_n': 8}}
+abo      {'prior': {'n': 60, 'thr_mismatch': 0.23, 'over_stable_pct': 20.0, 'under_stable_n': 4}, 'prior_v2': {'n': 60, 'thr_mismatch': 0.23, 'over_stable_pct': 16.7, 'under_stable_n': 4}, 'prior_v2b': {'n': 60, 'thr_mismatch': 0.3, 'over_stable_pct': 8.3, 'under_stable_n': 5}, 'oracle': {'n': 60, 'thr_mismatch': 0.23, 'over_stable_pct': 8.3, 'under_stable_n': 4}, 'fixed:raw': {'n': 60, 'thr_mismatch': 0.77, 'over_stable_pct': 1.7, 'under_stable_n': 12}}
+legged   {'prior': {'n': 64, 'thr_mismatch': 0.25, 'over_stable_pct': 40.6, 'under_stable_n': 5}, 'prior_v2': {'n': 64, 'thr_mismatch': 0.3, 'over_stable_pct': 35.9, 'under_stable_n': 7}, 'prior_v2b': {'n': 64, 'thr_mismatch': 0.39, 'over_stable_pct': 28.1, 'under_stable_n': 9}, 'oracle': {'n': 64, 'thr_mismatch': 0.19, 'over_stable_pct': 28.1, 'under_stable_n': 5}, 'fixed:raw': {'n': 64, 'thr_mismatch': 1.97, 'over_stable_pct': 12.5, 'under_stable_n': 25}}
+toys4k   {'prior': {'n': 58, 'thr_mismatch': 0.81, 'over_stable_pct': 51.7, 'under_stable_n': 7}, 'prior_v2': {'n': 58, 'thr_mismatch': 0.95, 'over_stable_pct': 50.0, 'under_stable_n': 13}, 'prior_v2b': {'n': 58, 'thr_mismatch': 0.86, 'over_stable_pct': 56.9, 'under_stable_n': 10}, 'oracle': {'n': 58, 'thr_mismatch': 0.52, 'over_stable_pct': 44.8, 'under_stable_n': 8}, 'fixed:raw': {'n': 58, 'thr_mismatch': 2.24, 'over_stable_pct': 27.6, 'under_stable_n': 29}}
+
+##### LAM=2.0
+gso      {'prior': {'n': 90, 'thr_mismatch': 0.07, 'over_stable_pct': 52.2, 'under_stable_n': 0}, 'prior_v2': {'n': 90, 'thr_mismatch': 0.09, 'over_stable_pct': 50.0, 'under_stable_n': 2}, 'prior_v2b': {'n': 90, 'thr_mismatch': 0.08, 'over_stable_pct': 38.9, 'under_stable_n': 1}, 'oracle': {'n': 90, 'thr_mismatch': 0.04, 'over_stable_pct': 38.9, 'under_stable_n': 1}, 'fixed:raw': {'n': 90, 'thr_mismatch': 0.32, 'over_stable_pct': 35.6, 'under_stable_n': 8}}
+abo      {'prior': {'n': 60, 'thr_mismatch': 0.23, 'over_stable_pct': 20.0, 'under_stable_n': 4}, 'prior_v2': {'n': 60, 'thr_mismatch': 0.32, 'over_stable_pct': 15.0, 'under_stable_n': 6}, 'prior_v2b': {'n': 60, 'thr_mismatch': 0.53, 'over_stable_pct': 8.3, 'under_stable_n': 8}, 'oracle': {'n': 60, 'thr_mismatch': 0.23, 'over_stable_pct': 8.3, 'under_stable_n': 4}, 'fixed:raw': {'n': 60, 'thr_mismatch': 0.77, 'over_stable_pct': 1.7, 'under_stable_n': 12}}
+legged   {'prior': {'n': 64, 'thr_mismatch': 0.25, 'over_stable_pct': 40.6, 'under_stable_n': 5}, 'prior_v2': {'n': 64, 'thr_mismatch': 0.41, 'over_stable_pct': 29.7, 'under_stable_n': 10}, 'prior_v2b': {'n': 64, 'thr_mismatch': 0.41, 'over_stable_pct': 28.1, 'under_stable_n': 10}, 'oracle': {'n': 64, 'thr_mismatch': 0.19, 'over_stable_pct': 28.1, 'under_stable_n': 5}, 'fixed:raw': {'n': 64, 'thr_mismatch': 1.97, 'over_stable_pct': 12.5, 'under_stable_n': 25}}
+toys4k   {'prior': {'n': 58, 'thr_mismatch': 0.81, 'over_stable_pct': 51.7, 'under_stable_n': 7}, 'prior_v2': {'n': 58, 'thr_mismatch': 1.26, 'over_stable_pct': 48.3, 'under_stable_n': 17}, 'prior_v2b': {'n': 58, 'thr_mismatch': 1.1, 'over_stable_pct': 50.0, 'under_stable_n': 15}, 'oracle': {'n': 58, 'thr_mismatch': 0.52, 'over_stable_pct': 44.8, 'under_stable_n': 8}, 'fixed:raw': {'n': 58, 'thr_mismatch': 2.24, 'over_stable_pct': 27.6, 'under_stable_n': 29}}

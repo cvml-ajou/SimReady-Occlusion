@@ -1,0 +1,719 @@
+\documentclass[10pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{xcolor}
+\usepackage{pifont}
+\usepackage{tikz}
+\usepackage{kotex}
+\usepackage[hidelinks]{hyperref}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,decorations.pathreplacing,calc}
+
+\newcommand{\method}{SimReady-Occlusion}
+
+% 물체 글리프 (트로피 모양: 받침 + 기둥 + 공). #1 = 색, #2 = 받침 반너비
+\newcommand{\trophy}[2]{%
+  \fill[#1] (-#2,0) rectangle (#2,0.12);
+  \fill[#1] (-0.06,0.12) rectangle (0.06,0.55);
+  \fill[#1] (0,0.72) circle (0.18);
+}
+
+\title{\method: When Hiding the Support Region Breaks\\ Image-to-3D Reconstruction in Simulation}
+\author{Sanghyun Park}
+\date{June 2026 \quad (working draft --- 현 상황 정리판)}
+
+\begin{document}
+\maketitle
+
+% =====================================================================
+\begin{abstract}
+Single-image 3D reconstruction now produces visually convincing objects even
+from partially occluded inputs. We ask a narrower, physically motivated
+question: \emph{when the visible image still carries enough appearance, does
+hiding the object's support region (its base / load-bearing geometry) make the
+reconstruction behave differently from the real object once it is placed in a
+physics simulator?} We isolate this by comparing matched inputs that hide the
+\emph{same amount} of the object but in different places---an upper region
+versus the contact base---so that total visibility is held fixed and only
+\emph{support visibility} changes. This document defines the problem, shows the
+failure across four ground-truth datasets ($n{=}272$), shows that neither
+visual amodal completion nor (even oracle) geometric correction repairs it, and
+demonstrates a first \emph{physics-aware repair}: sampling structural support
+candidates, scoring them in the simulator, and selecting with a per-object
+image-consistency term, so the asset \emph{behaves like the real object},
+rather than merely ``stands.''
+\end{abstract}
+
+% =====================================================================
+\section{Introduction}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.82\linewidth]{figures/robot_support_pair.png}
+\caption{The failure mode in one matched input pair (TripoSR backbone, segmented
+inputs). \textbf{Left (A, support visible):} the occluder hides an \emph{upper}
+region (the antennae); the feet---the support---remain visible.
+\textbf{Right (B, support hidden):} the \emph{same object} with the \emph{same
+occluded area}, but the occluder now hides the \emph{feet}. The two images hide an
+identical number of object pixels, yet only the right one removes the evidence the
+simulator needs to know how the object stands. \emph{Total visibility does not
+predict this; support visibility does.}}
+\label{fig:teaser}
+\end{figure}
+
+Modern image-to-3D systems (TripoSR~\cite{tripoSR2024},
+InstantMesh~\cite{instantmesh2024}, TRELLIS~\cite{trellis2025},
+Hunyuan3D~\cite{hunyuan3d2025}) reconstruct high-quality geometry from a single
+image, and the field is moving toward \emph{simulation-ready} assets that must
+behave correctly inside a physics engine, not only look correct in a
+rendering~\cite{physx3d2025,physxanything2026}. This shift exposes a blind spot in
+ordinary occlusion evaluation: it typically measures \emph{how much} of an object
+is visible, but not \emph{whether the visible part contains the geometry that
+physically supports the object}.
+
+The observation is simple. An image can show most of an object while hiding the
+small lower region that determines whether the reconstructed asset rests stably on
+a surface. Figure~\ref{fig:teaser} shows this on a real backbone: hiding the
+feet---at matched total visibility---removes the evidence needed to reconstruct a
+usable base. The image looks easy for reconstruction while being hard for
+simulation. Figure~\ref{fig:mechanism} makes the mechanism explicit.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[font=\small, >=Latex,
+  lbl/.style={align=center},
+  occ/.style={fill=black!45},
+  arr/.style={->, thick, gray!60}]
+
+% ---- 왼쪽: 라벨 브레이스 ----
+\node[lbl, text width=20mm] at (-0.7,1.05) {\textbf{A}\\support\\visible};
+\node[lbl, text width=20mm] at (-0.7,-1.75) {\textbf{B}\\support\\hidden};
+
+% ===== ROW A : 위를 가림 (받침 보임) =====
+\begin{scope}[shift={(1.6,0.6)}, scale=1.0]
+  \trophy{gray!55}{0.35}
+  \fill[occ] (-0.45,0.55) rectangle (0.45,1.05); % 위(공) 가림
+  \node[lbl] at (0,-0.28) {\scriptsize input: base seen};
+\end{scope}
+\draw[arr] (2.35,0.9) -- (3.35,0.9);
+\begin{scope}[shift={(3.9,0.6)}]
+  \trophy{red!55!black}{0.35}  % 받침 제대로
+  \node[lbl] at (0,-0.28) {\scriptsize recon: good base};
+\end{scope}
+\draw[arr] (4.65,0.9) -- (5.65,0.9);
+\begin{scope}[shift={(6.2,0.6)}]
+  \trophy{red!55!black}{0.35}
+  \draw[->,thick] (0.55,0.72) -- (0.2,0.72); % push
+  \node[lbl, text width=26mm] at (0,-0.28)
+    {\scriptsize \textbf{matches GT} \ding{51}\\[-1pt]\scriptsize behaves like real};
+\end{scope}
+
+% ===== ROW B : 아래를 가림 (받침 숨김) =====
+\begin{scope}[shift={(1.6,-2.2)}, scale=1.0]
+  \trophy{gray!55}{0.35}
+  \fill[occ] (-0.45,-0.02) rectangle (0.45,0.32); % 아래(받침) 가림
+  \node[lbl] at (0,-0.30) {\scriptsize input: base hidden};
+\end{scope}
+\draw[arr] (2.35,-1.5) -- (3.35,-1.5);
+\begin{scope}[shift={(3.9,-2.2)}]
+  % 잘못된 받침: 얇은 슬래브 / 확대된 밑판 (둘 다 GT와 다른 거동)
+  \fill[red!55!black] (-0.55,0) rectangle (0.55,0.05); % 얇은 blade
+  \fill[red!55!black] (-0.06,0.05) rectangle (0.06,0.55);
+  \fill[red!55!black] (0,0.72) circle (0.18);
+  \node[lbl] at (0,-0.30) {\scriptsize recon: \emph{wrong} base};
+\end{scope}
+\draw[arr] (4.65,-1.5) -- (5.65,-1.5);
+\begin{scope}[shift={(6.2,-2.2)}]
+  \fill[red!55!black] (-0.55,0) rectangle (0.55,0.05);
+  \fill[red!55!black] (-0.06,0.05) rectangle (0.06,0.55);
+  \fill[red!55!black] (0,0.72) circle (0.18);
+  \draw[->,thick] (0.55,0.72) -- (0.2,0.72);
+  \node[lbl, text width=30mm] at (0,-0.30)
+    {\scriptsize \textbf{deviates from GT} \ding{55}\\[-1pt]\scriptsize topples early \emph{or} wrong-stable};
+\end{scope}
+
+% GT 참조
+\node[lbl, text width=24mm] at (8.9,-0.8)
+  {\footnotesize \textbf{ground-truth}\\ same object,\\ same camera,\\ \emph{same hidden area}};
+\draw[decorate,decoration={brace,amplitude=5pt},gray] (-1.5,1.6) -- (-1.5,-2.6);
+\end{tikzpicture}
+\caption{\textbf{Why hiding the support breaks physics.} Both rows hide an
+\emph{equal} object area of the same object under the same camera, so total
+visibility is matched. \textbf{Row A} hides an upper region: the base is still
+observed, the reconstruction recovers a correct footprint, and it behaves like the
+ground-truth object. \textbf{Row B} hides the contact base: the model must
+\emph{extrapolate} the unseen support, and it typically invents a \emph{wrong}
+base---a thin blade or an over-widened slab---so the asset's behavior deviates from
+the real object (it topples under a weaker push, or becomes wrongly over-stable).
+The image can still look plausible; the physics does not.}
+\label{fig:mechanism}
+\end{figure}
+
+\paragraph{Goal.}
+Our goal is \emph{not} to solve reconstruction under occlusion in general. It is to
+expose, define, and measure a physically important failure mode that current
+image-to-3D evaluation can miss, and then to \emph{repair} it in a physically
+grounded way. The central hypothesis is:
+\begin{quote}
+\emph{Image-to-3D models can look geometrically plausible under ordinary
+occlusion, but fail physically when the support geometry is hidden---and this is
+driven by \textbf{support} visibility, not total visibility.}
+\end{quote}
+
+% =====================================================================
+\section{Problem Definition}
+\label{sec:problem}
+
+We consider an object resting on a flat support plane under gravity, photographed
+from a single view, with part of it hidden by an occluder. Let $S$ be sampled
+surface points on the object and $V \subseteq S$ those visible after occlusion.
+
+\paragraph{Total vs.\ support visibility.}
+The total visible surface ratio is $r_{\mathrm{vis}} = |V|/|S|$. Let
+$B \subseteq S$ be the \emph{support region}: the contact footprint and the lower
+load-bearing band. The support visible ratio is
+$r_{\mathrm{support}} = |V \cap B|/|B|$. The claim of this paper concerns the
+regime where $r_{\mathrm{vis}}$ is held (approximately) constant across two
+conditions while $r_{\mathrm{support}}$ is high in one and low in the other.
+
+\paragraph{Why this is hard to dismiss.}
+If total visibility alone explained physical failure, then support visibility adds
+nothing. If support visibility predicts failure \emph{after controlling for total
+visibility}, then current image-to-3D evaluation is missing a physically important
+variable. The matched comparison (Section~\ref{sec:setup}) is designed precisely
+to separate these two.
+
+% =====================================================================
+\section{Controlled Matched-Visibility Comparison}
+\label{sec:setup}
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[
+  node distance=6mm,
+  box/.style={draw, rounded corners=2pt, align=center, minimum width=20mm, minimum height=9mm},
+  metric/.style={draw, align=center, minimum width=30mm, minimum height=8mm, fill=gray!8},
+  arr/.style={-Latex, thick}]
+\node[box] (obj) {target\\object};
+\node[box, right=of obj] (occ) {occluder\\placement\\(top vs base)};
+\node[box, right=of occ] (render) {segmented\\input image};
+\node[box, right=of render] (recon) {image-to-3D\\model};
+\node[box, right=of recon] (sim) {physics\\stress test};
+\node[metric, below=of render] (vis) {total vis.\ (matched)\\support vis.\ (differs)};
+\draw[arr] (obj)--(occ); \draw[arr] (occ)--(render); \draw[arr] (render)--(recon);
+\draw[arr] (recon)--(sim); \draw[arr] (render)--(vis);
+\end{tikzpicture}
+\caption{The comparison. Two inputs are built from the \emph{same} object, pose,
+and camera and differ \emph{only} in occluder placement, so total visibility is
+matched and support visibility is the single changing variable. The occluder
+region is masked out (segmented input), so the model sees a genuinely missing
+region rather than hallucinating the occluder into the asset.}
+\label{fig:pipeline}
+\end{figure}
+
+For each object we synthesize two inputs that hide an \emph{equal} object area:
+\textbf{A (top-occluded)} hides an upper region so the support base stays visible;
+\textbf{B (base-occluded)} hides the contact base so the support evidence is
+removed. The occluded pixel counts are matched exactly, so any downstream
+difference cannot be attributed to ``more was hidden.''
+
+\paragraph{Segmented inputs.}
+We mask the occluder (and background) to white before reconstruction. Without this,
+the backbone hallucinates the occluder as a solid 3D part and fuses it into the
+asset, which both contaminates the geometry and acts as an accidental pedestal.
+
+\paragraph{Backbones and the orientation check (done).}
+We ran a per-object orientation check on all 51 reconstructions (a labeling tool
+renders each mesh in candidate up-poses for human verification). Unlike the
+DSO-evaluation images used in the sister project---which are shot from
+$30$--$45^\circ$ elevation and make TripoSR's \emph{view-aligned} output tilt
+per object---our inputs here are upright front views, so \emph{every} object is
+correctly upright at the raw (identity) pose. The A/B numbers below are therefore
+at the verified-correct orientation; no per-object rotation was needed.
+
+% =====================================================================
+\section{Measuring Physical Failure}
+\label{sec:metric}
+
+\paragraph{Stress protocol.}
+We place each reconstruction upright on a plane, let it settle, and apply
+\emph{incremental lateral pushes} of increasing magnitude until it topples; the
+\emph{push-topple threshold} is the smallest push that tips it over, with collision
+computed from a convex \emph{decomposition} so the bottom concavity is preserved.
+The full protocol, held fixed across every experiment in this paper: meshes are
+normalized to a common scale (max extent $0.18$, grounded at $z{=}0$), collision
+uses V-HACD (resolution $8{\times}10^4$, $\le 64$ vertices per hull), simulation
+runs in PyBullet~\cite{pybullet} at $dt{=}1/480$ (mass $0.2$, lateral friction
+$1.0$, $960$ settle steps), then lateral impulses on a doubling grid
+$[0.05, 0.1, 0.2, 0.4, 0.8, 1.6]$ are applied at $0.4H$ above the base; topple
+$=$ tilt $>35^\circ$, and the \emph{push-topple threshold index} is the first
+toppling level ($6$ if the object survives all pushes). The \emph{static margin}
+is the signed distance from the COM projection to the convex hull of the bottom
+contact band ($2\%$ of height), normalized by half the footprint extent;
+\emph{over-stable} means $\mathrm{margin}_{\mathrm{recon}} >
+\mathrm{margin}_{\mathrm{GT}} + 0.05$.
+
+\paragraph{Failure $=$ behavioral mismatch, not absolute instability.}
+A degraded reconstruction is often \emph{not less} stable but \emph{wrongly}
+stable: a hidden-base reconstruction can collapse into a squat, over-widened base
+that does not fall at all, or into a thin blade that falls too easily. Measuring
+``does it stand?'' would therefore sometimes \emph{reward} a wrong shape. We instead
+define physical failure as the deviation of the reconstruction's stress response
+from the \emph{ground-truth object's} response under the identical protocol.
+
+% =====================================================================
+\section{Evidence}
+\label{sec:evidence}
+
+\paragraph{Two object regimes, two failure directions.}
+We evaluate on two complementary sets, and the failure \emph{direction} differs by
+support complexity---which is itself a finding:
+
+\paragraph{(i) Complex-support objects (characters/animals, 6--13 objects).}
+On upright character images (TripoSR), the base-occluded input B toppled at a
+\emph{weaker} push than the top-occluded input A in $4/6$ objects
+(robot $\infty\!\to\!0.05$, police\_woman $0.8\!\to\!0.1$, horse $1.6\!\to\!0.4$,
+unicorn $0.4\!\to\!0.1$); statically, B deviated more from the un-occluded
+reference in $8/13$ objects. Hiding structured support (legs, feet) yields
+\emph{under}-stable reconstructions: the invented support is too weak.
+
+\paragraph{(ii) Flat-bottomed household objects (GSO benchmark, $n{=}90$, with GT).}
+We built a ground-truth benchmark from Google Scanned Objects~\cite{gso2022}: 90 standable scans,
+each rendered front-on at $0^\circ$ elevation (eliminating view-tilt confounds),
+with matched-area A/B occlusion synthesized at three severities
+($f\in\{0.10,0.25,0.40\}$ of object height) and every reconstruction compared to
+the \emph{true scanned mesh} under an identical push protocol (V-HACD collision).
+Here the push-topple threshold saturates ($84/90$ GT objects survive the maximum
+push), and hiding the base does \emph{not} make reconstructions fall---it makes
+them \emph{wrongly over-stable}. The rate of margin over-stabilization
+($\mathrm{margin}_{\mathrm{recon}} > \mathrm{margin}_{\mathrm{GT}} + 0.05$) is
+consistently higher for B than A at every severity:
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lccc}
+\toprule
+over-stable rate & $f{=}0.10$ & $f{=}0.25$ & $f{=}0.40$ \\
+\midrule
+A (top-occluded)  & 22.2\% & 20.0\% & 16.7\% \\
+\textbf{B (base-occluded)} & \textbf{35.6\%} & \textbf{35.6\%} & \textbf{27.8\%} \\
+\bottomrule
+\end{tabular}
+\caption{GSO benchmark ($n{=}90$, orientation-verified): at matched total
+visibility, hiding the base biases reconstructions toward \emph{wrong-but-stable}
+geometry at every occlusion severity ($+13$ points over A consistently).}
+\label{tab:gso}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.62\linewidth]{figures/dose_response.png}
+\caption{Over-stabilization rate vs.\ occlusion severity. The B$-$A gap is stable
+across severities: the flat-cut bias switches on as soon as the support is hidden
+at all, rather than growing with the amount hidden.}
+\label{fig:dose}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.98\linewidth]{figures/gso_flatcut.png}
+\caption{\textbf{Hidden support is replaced by wrong support (GSO benchmark).}
+Each row: input, base-occluded input B (equal hidden area as A), true scanned
+object, and the reconstruction from B. \textbf{Top/middle:} dish drainers whose
+intricate wire/rib support (GT margin $-0.63$, $-0.40$: precarious) is replaced by
+a solid slab (margin $+0.23$, $+0.04$)---\emph{wrongly over-stable}.
+\textbf{Bottom:} a fedora whose brim---its actual support---is amputated, leaving
+a dome that is \emph{wrongly under-stable} ($+0.31 \to -0.32$). Both directions
+are behavioral mismatches invisible to appearance metrics.}
+\label{fig:flatcut}
+\end{figure}
+
+\paragraph{Mechanism: flat-cut extrapolation bias.}
+When the base is occluded, the segmented silhouette terminates in a straight
+horizontal cut, and the reconstructor closes the mesh with a \emph{flat bottom} at
+that boundary---an accidental pedestal (Fig.~\ref{fig:flatcut}). The image looks
+plausible; the contact geometry is wrong---usually in the \emph{stable} direction
+(slab bases), sometimes in the unstable one (amputated brims).
+
+\paragraph{Four-dataset benchmark: the failure direction is decided by support type.}
+We extended the benchmark to four GT datasets---GSO~\cite{gso2022}, ABO
+furniture~\cite{abo2022}, Objaverse legged objects~\cite{objaverse2023}, and
+Toys4K~\cite{toys4k2021}---under the identical protocol
+(front $0^\circ$ renders, matched A/B at $f{=}0.25$, per-object orientation
+verified; $n{=}272$ total):
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+dataset ($n$) & support type & \multicolumn{2}{c}{thr.\ mismatch (A/B)} &
+\multicolumn{2}{c}{margin over-stable (A/B)} \\
+\midrule
+GSO (90) & flat bottoms & 0.93 & 0.32 & 20.5\% & \textbf{35.6\%} \\
+ABO furniture (60) & real legs & 0.30 & \textbf{0.77} & 15.0\% & 1.7\% \\
+Objaverse legged (64) & mixed legs & 1.44 & \textbf{1.97} & 7.9\% & 12.7\% \\
+Toys4K (58) & toy figures & 2.62 & 2.24 & 20.4\% & 29.1\% \\
+\bottomrule
+\end{tabular}
+\caption{Same protocol, four GT sources. On \textbf{flat-bottomed} objects (GSO)
+hiding the base inflates \emph{over}-stabilization ($+15$pt); on \textbf{real
+legged furniture} (ABO) it instead breaks stability outright---threshold mismatch
+$2.6\times$ worse than A (under-stable $12$ vs.\ $6$; sign test B$>$A $10{:}3$,
+$p{=}0.046$)---with almost no over-stabilization. Objaverse legged trends the same
+way ($p{=}0.15$). Toys4K reconstructions are weak overall (texture-less inputs),
+diluting both conditions; kept for completeness, no per-object deletion
+(anti-cherry-picking).}
+\label{tab:fourdatasets}
+\end{table}
+
+The two failure directions are thus each anchored by a dataset: \emph{flat
+support} $\to$ wrongly-stable slab (GSO), \emph{structured leg support} $\to$
+physically broken base (ABO, significant). Both are behavioral mismatches against
+GT, invisible to appearance metrics.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.99\linewidth]{figures/fourdatasets_examples.png}
+\caption{\textbf{One representative object per dataset} (input $\to$ B-occluded
+input $\to$ GT scan $\to$ reconstruction from the un-occluded input $\to$
+reconstruction from B; thr $=$ push-topple threshold index, 6 $=$ survives all
+pushes; m $=$ normalized static margin). \textbf{GSO shark:} the GT is
+precarious (m $=-0.97$) but the B reconstruction becomes a stable slab
+(m $=-0.04$) --- over-stabilization. \textbf{ABO stool:} the visible legs fuse
+into a closed skirt, thr $6\to0$ --- outright breakage. \textbf{Objaverse deer:}
+the pedestal is flattened, thr $6\to0$. \textbf{Toys4K dog:} texture-less input
+degrades both conditions (the noisy regime).}
+\label{fig:fourexamples}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\linewidth]{figures/abo_breakage.png}
+\caption{\textbf{The three worst ABO breakages} (all GT thr $=6\to$ B thr
+$=0$). Top: stool legs fused into a solid skirt. Middle: an open wire-frame
+table hallucinated into a four-legged \emph{chair}. Bottom: a tripod table whose
+legs reconstruct as disconnected fragments. In every case the visible upper
+geometry is plausible --- the support alone is destroyed, which is exactly the
+claimed failure mode.}
+\label{fig:abobreak}
+\end{figure}
+
+\paragraph{Precarious curation opens the under-stable regime.}
+Restricting to the GT-margin lower third ($n{=}30$) and extending the push range
+to $[0.4,\dots,12.8]$ removes the saturation ($30\to6$ GT objects survive the
+maximum push). There, base-occlusion produces \emph{under}-stable reconstructions
+twice as often as top-occlusion ($6$ vs.\ $3$), while margin over-stabilization is
+also strongest ($B\ 77\%$ vs.\ $A\ 50\%$): on precarious objects both failure
+directions coexist, and both are worse for hidden support.
+
+\paragraph{Occlusion-aware baseline: visual amodal completion does not fix
+physical support.}
+We evaluate Amodal3R~\cite{wu2025amodal3r} (occlusion-aware, TRELLIS-based) on the
+same benchmark, feeding it the occluded image plus exact visibility/occlusion
+masks ($n{=}89$). It matches GT \emph{dynamic} behavior far better than the naive
+backbone (push-threshold mismatch $0.22$ vs.\ $0.32$ for B; $0.09$ vs.\ $0.93$ for
+A), yet it \emph{over-stabilizes the hidden support even more often}
+(margin over-stable: B $55.1\%$ vs.\ TripoSR's $35.6\%$), and the B$>$A
+over-stabilization bias persists ($55.1\%$ vs.\ $44.9\%$). Amodal completion is
+trained for \emph{appearance} plausibility; the invented support is still
+physically wrong---in the stable direction. This is precisely the gap a
+physics-aware support reconstruction must close.
+
+\paragraph{Controlled negative result: global geometric correction is not enough.}
+We tested the cheapest conceivable repairs of the base-occluded reconstructions
+($n{=}90$): (a) a \emph{deployable} taper that re-slims the hidden band by
+extrapolating the visible side-wall slope, and (b) an \emph{oracle} that rescales
+the hidden band's footprint to match the ground-truth static margin. The taper
+barely reduces over-stabilization ($35.6\to32.2\%$) and slightly worsens dynamic
+mismatch ($0.32\to0.42$); strikingly, \emph{even the oracle}---which cheats with
+GT information---improves the margin statistic ($\to22.2\%$) yet \emph{worsens}
+dynamic behavior matching ($0.32\to0.47$). The failure is not the support's
+\emph{scale} but its \emph{structure}: a rescaled slab still behaves nothing like
+a wire rack. Hidden support must be reconstructed \emph{structurally}, which is
+exactly what the planned physics-aware generative reconstruction (P2) targets.
+
+\paragraph{P2 v1: sampling structural support candidates recovers GT behavior.}
+We instantiate the planned physics-guided support completion in its simplest
+form: for each base-occluded reconstruction we \emph{replace} the flat-cut band
+with one of $K{=}8$ candidates---scale edits (taper, shrink, flare) \emph{and}
+structural primitives (four corner legs, an 8-post rim, a centered
+pedestal)---simulate every candidate under the full push protocol, and select
+one. Two selection rules bracket the method:
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{llcccccc}
+\toprule
+& & \multicolumn{3}{c}{GSO ($n{=}90$)} & \multicolumn{3}{c}{ABO ($n{=}60$)} \\
+selection & uses GT? & thr.\ mm & over-st. & under-$n$ & thr.\ mm & over-st. & under-$n$ \\
+\midrule
+none (B raw) & --- & 0.32 & 35.6\% & 8 & 0.77 & 1.7\% & 12 \\
+v0 oracle rescale & per-object & 0.47 & 22.2\% & --- & --- & --- & --- \\
+\textbf{oracle-select} & per-object & \textbf{0.06} & 37.8\% & \textbf{2} & \textbf{0.23} & 8.3\% & \textbf{4} \\
+\textbf{distribution prior} & dataset-level only & \textbf{0.07} & 52.2\% & \textbf{0} & \textbf{0.23} & 20.0\% & \textbf{4} \\
+\bottomrule
+\end{tabular}
+\caption{P2 v1 (sampling + sim-in-the-loop scoring). \emph{Oracle-select}
+(choose the candidate whose simulated behavior best matches the object's GT)
+shows the candidate family \emph{contains} near-GT behavior: dynamic mismatch
+drops $0.32\to0.06$ (GSO) and $0.77\to0.23$ (ABO), under-stable $12\to4$ on
+ABO---where the v0 oracle \emph{rescale} had made dynamics \emph{worse}
+($0.32\to0.47$). Structure sampling succeeds exactly where scale correction
+failed. The \emph{reference-free} rule (leave-one-out dataset behavior
+distribution, no per-object GT) already matches the oracle's dynamics but pays
+a static over-stabilization cost (52.2\%/20.0\%): with no image evidence in the
+selector, it prefers wide structural bases. Selected candidates are
+overwhelmingly structural (pedestal/legs/rim ${\approx}78\%$ of picks).}
+\label{tab:p2v1}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/p2_candidates_grid.png}
+\caption{\textbf{The candidate family on one ABO object} (wire-frame table
+whose B reconstruction hallucinated a chair; GT thr $=6$). Top-left (red): the
+raw B reconstruction, thr $=0$. All four \emph{scale} edits (taper, shrink,
+flare) leave thr $=0$ --- rescaling broken legs cannot fix them. The three
+\emph{structural} candidates change the support's topology; the pedestal
+restores thr $=6$, matching GT, and is what the reference-free prior selects.}
+\label{fig:p2grid}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\linewidth]{figures/p2_before_after.png}
+\caption{\textbf{P2 v1 before/after under the reference-free prior} (GT $\to$
+raw B reconstruction $\to$ selected candidate). All four objects go thr
+$0\to6=$ GT. The repaired supports are crude (a cylinder under a chair) ---
+v1 makes no claim of visual fidelity; it demonstrates that \emph{behavior} is
+recoverable by structural replacement, which scale correction (v0) could not
+achieve.}
+\label{fig:p2ba}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.95\linewidth]{figures/p2_metrics.png}
+\caption{\textbf{Left:} dynamic mismatch by selection rule --- the
+reference-free prior nearly matches the per-object oracle on both datasets.
+\textbf{Right:} what the prior picks: overwhelmingly structural supports
+(pedestal/legs/rim), directly confirming ``structure, not scale.''}
+\label{fig:p2metrics}
+\end{figure}
+
+Two conclusions. First, the \emph{structural} hypothesis is confirmed in the
+repair direction: a small library of support structures, scored by simulation,
+recovers GT dynamics that no amount of scale correction could
+(Table~\ref{tab:p2v1} vs.\ the v0 negative result). Second, the remaining gap is
+now precisely located in the \emph{selector}: reference-free selection matches
+oracle dynamics but over-stabilizes statically because it ignores the image.
+This motivates the v2 selector below.
+
+\paragraph{P2 v1 generalizes to all four datasets.}
+Running the identical candidate family and selection rules on the remaining two
+datasets confirms the pattern where it matters most---the \emph{under}-stable
+regime that scale edits could never reach. On Objaverse legged objects the raw B
+dynamic mismatch of $1.97$ falls to $0.25$ under the reference-free prior
+(oracle $0.19$; under-stable objects $25\to5$); on Toys4K, $2.24\to0.81$
+(oracle $0.52$; under-stable $29\to7$). As on GSO/ABO, the prior pays a static
+cost (over-stable $12.5\to40.6\%$ and $27.6\to51.7\%$ respectively), again
+because it prefers wide structural bases in the absence of image evidence.
+
+\paragraph{P2 v2: a per-object image-consistency term removes most of the
+static cost.}
+The base-occluded input itself still carries evidence about the hidden support:
+the visible silhouette's width trend just above the occlusion boundary. We
+extrapolate that trend linearly to the ground line (the hidden height fraction
+is known from the occlusion setup), obtaining a predicted base-width ratio
+$r_{\mathrm{pred}} = w(\mathrm{ground})/w(\mathrm{cut})$, clipped to
+$[0.2, 1.6]$; each candidate's realized ratio $r_{\mathrm{cand}}$ is measured
+on its mesh the same way. The v2 selector keeps the behavior-prior term but
+\emph{replaces} the dataset margin prior with the per-object image term
+$\lambda\,|r_{\mathrm{cand}} - r_{\mathrm{pred}}|$ (one global
+$\lambda{=}0.25$ for all datasets; results are stable across
+$\lambda \in [0.25, 1]$):
+
+\begin{table}[h]
+\centering
+\small
+\begin{tabular}{lccccc}
+\toprule
+& \multicolumn{2}{c}{thr.\ mismatch ($\downarrow$)} & \multicolumn{3}{c}{margin over-stable \% ($\downarrow$)} \\
+dataset & v1 prior & \textbf{v2 (+image)} & v1 prior & \textbf{v2 (+image)} & oracle \\
+\midrule
+GSO (90)     & 0.07 & 0.07 & 52.2 & \textbf{38.9} & 38.9 \\
+ABO (60)     & 0.23 & 0.23 & 20.0 & \textbf{10.0} & 8.3 \\
+legged (64)  & 0.25 & 0.25 & 40.6 & \textbf{29.7} & 28.1 \\
+Toys4K (58)  & 0.81 & 0.79 & 51.7 & 56.9 & 44.8 \\
+\bottomrule
+\end{tabular}
+\caption{P2 v2 (reference-free selection with the image-consistency term).
+Dynamic recovery is fully preserved, while static over-stabilization drops to
+the \emph{oracle level} on GSO (exactly $38.9\%$) and near-oracle on ABO and
+legged. The mechanism is visible in the pick distribution: on GSO the selector
+stops inventing structure the image contradicts (structural picks
+$78\%\to17\%$; \texttt{raw} picks $5\to35$ of 90). The one regression is
+Toys4K ($+5.2$pt over-stable, though dynamics and under-stable counts still
+improve slightly): on stylized texture-less toys the silhouette extrapolation
+itself is unreliable---consistent with Toys4K being the noisy regime
+throughout.}
+\label{tab:p2v2}
+\end{table}
+
+The selector now uses \emph{only} test-time-available information per object
+(the candidate simulations and the occluded input image) plus a dataset-level
+behavior prior; no per-object GT enters any v2 number.
+
+\paragraph{Why this vindicates the behavioral-mismatch criterion.}
+Under a naive ``does it stand?'' metric, regime (ii)'s base-occluded
+reconstructions would score \emph{better} than the truth---the metric would reward
+the failure. Both regimes are unified as \emph{behavioral mismatch against GT}:
+complex support $\to$ under-stable, flat support $\to$ over-stable. A benchmark
+must therefore include both the topple direction \emph{and} the margin
+over-stabilization flip.
+
+% =====================================================================
+\section{기여 (Contributions)}
+\label{sec:contrib}
+\begin{enumerate}
+  \item \textbf{support-visibility 실패 모드의 정확한 정의.} 왜 이것이
+        total-visibility 기반 평가에는 보이지 않는지를 규명한다
+        (Section~\ref{sec:problem}, Fig.~\ref{fig:mechanism}).
+  \item \textbf{matched-visibility 통제 비교.} occluder 위치(윗부분 vs 받침)만
+        바꾸고 가린 면적은 동일하게 고정하는 프로토콜(Section~\ref{sec:setup}).
+  \item \textbf{물리 기반 실패 정의.} ``선다/안 선다''가 아니라 GT 물체 대비
+        \emph{거동 불일치}로 실패를 정의하고, 절대 안정성 지표가 오히려 잘못된
+        형상을 보상하는 함정을 보인다(Section~\ref{sec:metric}).
+  \item \textbf{(계획된 핵심 기여) physics-aware한 support 재구성.} 가려진 받침을
+        물리 목적함수로 복원해, 단지 서 있게가 아니라 \emph{실제 물체처럼 거동}하게
+        만든다(Section~\ref{sec:plan}).
+\end{enumerate}
+
+% =====================================================================
+\section{계획 (Plan / Next Steps)}
+\label{sec:plan}
+
+\paragraph{P0. Orientation 감사 (완료).}
+per-object 자세 검증 완료: 51개 전부 identity(raw)가 정자세라 A/B 수치는 정정 자세
+기준. 01 전용 라벨링 툴을 \emph{독립} 구현(02와 코드/JSON 공유 없음).
+
+\paragraph{P1. 벤치마크 확립 (완료).}
+precarious(원래 서 있어야 하나 아슬아슬한) 물체를 큐레이션하고, un-occluded 기준선을
+추가, matched-area A/B를 다수 물체로 확장해 통계적으로 결론. 4-데이터셋
+$n{=}272$ + precarious 강푸시 분석으로 완료(Section~\ref{sec:evidence}).
+
+\paragraph{P2. 핵심 방법 --- physics-guided support completion (샘플링 · sim-in-the-loop; v1·v2 완료).}
+관찰된 실패는 ``받침을 가리면 모델이 받침을 \emph{잘못 외삽}(flat-cut slab / 절단)''하는
+것. 우리는 flat-cut 밴드를 고정된 바닥으로 받아들이지 않고, \emph{그 support 밴드만을
+새로 생성해야 할 변수}로 두는 후처리 생성 모듈을 만든다(백본 재학습 없음). 절차:
+\begin{enumerate}
+  \item \textbf{밴드 탐지.} 가림 경계 아래의 support 밴드를 분리(합성에선 마스크, 야생에선
+        세그먼트에서).
+  \item \textbf{후보 생성 $K$개.} 보이는 윗부분 단면 · 실루엣 taper · 클래스 prior를
+        조건으로 support 완성 후보를 생성한다(amodal 완성을 support 밴드에 \emph{한정},
+        또는 support primitive[다리 / 림 / 받침대] 라이브러리를 가시 단면에 피팅).
+  \item \textbf{물리 채점(sim-in-the-loop).} 각 후보를 PyBullet에 올려 정적 margin과
+        push-topple 응답을 측정하고, 우리의 272-GT 벤치마크로 학습한 \emph{참조-없는}
+        타당성(진짜 support의 구조 · 거동 분포와의 일치)으로 랭킹해 최종 support를 택한다.
+\end{enumerate}
+\emph{왜 샘플링인가:} 우리의 controlled negative result가 ``GT margin 스칼라를 맞추는
+oracle조차 동적 거동을 악화''시킴을 보였다(Section~\ref{sec:evidence}). 따라서 목적은
+받침의 \emph{크기가 아니라 구조}여야 하며, 후보를 실제로 시뮬해 \emph{거동으로} 채점하는
+샘플링 방식이 구조+거동을 자연히 다룬다(미분가능 단일-mesh 최적화는 blob 함정에 빠지기
+쉽다). 목적은 ``안 무너지게''가 아니라 \emph{GT처럼 거동}. 정적 먼저, 동적(ZMP)은 나중.
+위 절차의 1--3은 v1(primitive 후보 8종 + 전수 물리 채점 + 분포 prior)과
+v2(이미지-일관성 선택)로 실현되어 Evidence에 보고됨. 남은 것은 후보 생성기의
+고도화 --- amodal 완성을 support 밴드에 한정해 primitive를 넘어서는 것.
+
+\paragraph{P3. occlusion-aware 백본과의 비교/결합 (Amodal3R 완료).}
+Amodal3R~\cite{wu2025amodal3r} 평가 완료(Evidence: 동적은 개선하나 과안정 악화).
+DeOcc-1-to-3~\cite{deocc2025}는 남은 확장. 이후 Amodal3R 후단에 물리 항 결합
+(P2 후보 생성기로 Amodal3R 사용)이 자연스러운 다음 단계.
+
+% =====================================================================
+\section{사용할 Baseline (git)}
+\label{sec:baselines}
+\begin{itemize}
+  \item \textbf{TripoSR} (\texttt{VAST-AI/TripoSR}): 현상 규명용 주 백본(이미 설치).
+        occlusion에 취약한 base가 잘 드러남.
+  \item \textbf{Amodal3R} (\texttt{Sm0kySmoke/Amodal3R}, ICCV'25~\cite{wu2025amodal3r}):
+        \emph{가장 직접적인 baseline} --- 가려진 2D에서 amodal 3D 복원. ``가린 걸
+        복원한다''는 우리와 목표가 겹치되 \emph{물리}는 안 봄 → 우리의 물리 항이
+        차별점.
+  \item \textbf{DeOcc-1-to-3} (\texttt{Ractmatthew/DeOcc-1-to-3}~\cite{deocc2025}):
+        self-supervised multi-view de-occlusion. amodal의 대안 baseline.
+  \item \textbf{PhysX-Anything}~\cite{physxanything2026} / \textbf{PhysX-3D}~\cite{physx3d2025}:
+        ``sim-ready 3D''의 상위 목표를 공유하는 최신 라인 --- 물리 지표/데이터셋을
+        빌려오되 occlusion-support 축은 우리 고유.
+  \item \textbf{물리 엔진}: PyBullet + V-HACD(이미 셋업). GT 거동 기준선 생성용.
+\end{itemize}
+
+% =====================================================================
+\section{Related Work}
+
+\paragraph{Single-image 3D reconstruction.}
+Feed-forward and diffusion-based image-to-3D systems
+\cite{tripoSR2024,instantmesh2024,trellis2025,hunyuan3d2025} are trained and
+evaluated for \emph{visual} quality (rendering and geometric similarity). None
+of their standard metrics observes contact geometry, which is why the failure
+mode studied here---a physically wrong but visually plausible support---passes
+through their evaluation unnoticed.
+
+\paragraph{Amodal completion and de-occlusion.}
+2D amodal segmentation and completion (e.g.\
+pix2gestalt~\cite{pix2gestalt2024}) and occlusion-aware 3D reconstruction
+(Amodal3R~\cite{wu2025amodal3r}, DeOcc-1-to-3~\cite{deocc2025}) explicitly
+recover hidden regions, but their objectives and evaluations are
+appearance-based. Our Amodal3R result (Section~\ref{sec:evidence}) makes the
+consequence concrete: given exact occlusion masks it matches GT dynamics far
+better than a naive backbone, yet over-stabilizes the hidden support \emph{more
+often} ($55.1\%$ vs.\ $35.6\%$)---appearance-plausible completion does not
+imply behavior-correct completion.
+
+\paragraph{Physics objectives for 3D shapes.}
+A separate line optimizes shapes to satisfy physical constraints:
+Make-It-Stand balances shapes for fabrication~\cite{makeitstand2013}, Atlas3D
+adds a differentiable-simulation self-supporting loss to text-to-3D
+\cite{atlas3d2024}, PhysComp decomposes single-image reconstruction into
+mechanical properties, forces, and rest geometry under static equilibrium
+\cite{physcomp2024}, and the PhysX line generates simulation-ready assets with
+physical annotations~\cite{physx3d2025,physxanything2026}. These works enforce
+\emph{absolute} stability or self-support of a fully visible object. Our
+setting differs in both directions. First, the input systematically lacks the
+support evidence (occlusion), so the question is what to \emph{reconstruct},
+not what to regularize. Second, our benchmark shows absolute-stability
+objectives sit on the wrong side of the dominant failure: hidden-support
+reconstructions are already \emph{wrongly stable} more often than unstable
+(GSO $35.6\%$ over- vs.\ $8$ under-stable), so ``make it stand'' would reward
+the failure. Our criterion is instead \emph{behavioral match to the GT
+object}, and our repair (P2) targets specifically the occlusion-created
+support band.
+
+% =====================================================================
+\section{Conclusion}
+We have defined a support-aware occlusion failure mode for simulation-ready
+image-to-3D reconstruction, a matched-visibility comparison that isolates
+support visibility from total visibility, and a behavioral-mismatch criterion
+that avoids rewarding over-stable wrong shapes. Across four GT datasets
+($n{=}272$, identical protocol) the failure direction is decided by support
+type: flat bottoms over-stabilize ($+15$pt on GSO), real legs break outright
+(ABO, $p{=}0.046$). Visual amodal completion does not fix it (Amodal3R
+over-stabilizes hidden support \emph{more}, $55.1\%$), and scale correction
+cannot fix it even with oracle information. A minimal physics-guided
+\emph{structural} repair---sampling support candidates and scoring them in the
+simulator---recovers near-oracle GT dynamics reference-free on all four
+datasets, and a per-object image-consistency term in the selector removes most
+of its static over-stabilization cost (GSO $52.2\to38.9\%$, the oracle level).
+The remaining steps are a richer candidate generator (amodal completion
+restricted to the support band) and the noisy stylized-toy regime.
+
+\bibliographystyle{plain}
+\bibliography{references}
+\end{document}

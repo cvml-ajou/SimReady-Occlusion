@@ -1,0 +1,172 @@
+{
+ "aggregate": {
+  "n": 30,
+  "gt_saturated": 6,
+  "under_B": 6,
+  "under_A": 3,
+  "over_B": 11,
+  "over_A": 16,
+  "mean_mm_B": 1.07,
+  "mean_mm_A": 1.23
+ },
+ "levels": [
+  0.4,
+  0.8,
+  1.6,
+  3.2,
+  6.4,
+  12.8
+ ],
+ "per_object": {
+  "Rexy_Glove_Heavy_Duty_Gloves_Medium": {
+   "gt": 6,
+   "A_top": 6,
+   "B_base": 6
+  },
+  "Rexy_Glove_Heavy_Duty_Large": {
+   "gt": 5,
+   "A_top": 6,
+   "B_base": 5
+  },
+  "Room_Essentials_Dish_Drainer_Collapsible_White": {
+   "gt": 5,
+   "A_top": 2,
+   "B_base": 5
+  },
+  "Room_Essentials_Salad_Plate_Turquoise": {
+   "gt": 5,
+   "A_top": 6,
+   "B_base": 6
+  },
+  "Rubbermaid_Large_Drainer": {
+   "gt": 3,
+   "A_top": 6,
+   "B_base": 5
+  },
+  "SHAPE_SORTER": {
+   "gt": 6,
+   "A_top": 5,
+   "B_base": 6
+  },
+  "Sea_to_Summit_Xl_Bowl": {
+   "gt": 4,
+   "A_top": 6,
+   "B_base": 6
+  },
+  "Shurtape_30_Day_Removal_UV_Delct_15": {
+   "gt": 4,
+   "A_top": 4,
+   "B_base": 5
+  },
+  "Shurtape_Gaffers_Tape_Silver_2_x_60_yd": {
+   "gt": 4,
+   "A_top": 6,
+   "B_base": 5
+  },
+  "Shurtape_Tape_Purple_CP28": {
+   "gt": 5,
+   "A_top": 6,
+   "B_base": 6
+  },
+  "Sushi_Mat": {
+   "gt": 6,
+   "A_top": 6,
+   "B_base": 6
+  },
+  "TABLEWARE_SET": {
+   "gt": 5,
+   "A_top": 6,
+   "B_base": 6
+  },
+  "TABLEWARE_SET_5CHkPjjxVpp": {
+   "gt": 5,
+   "A_top": 6,
+   "B_base": 2
+  },
+  "TWISTED_PUZZLE": {
+   "gt": 6,
+   "A_top": 6,
+   "B_base": 6
+  },
+  "TWISTED_PUZZLE_twb4AyFtu8Q": {
+   "gt": 5,
+   "A_top": 6,
+   "B_base": 6
+  },
+  "TWIST_SHAPE": {
+   "gt": 4,
+   "A_top": 4,
+   "B_base": 5
+  },
+  "Tag_Dishtowel_18_x_26": {
+   "gt": 5,
+   "A_top": 6,
+   "B_base": 3
+  },
+  "Tag_Dishtowel_Basket_Weave_Red_18_x_26": {
+   "gt": 4,
+   "A_top": 5,
+   "B_base": 6
+  },
+  "Tag_Dishtowel_Dobby_Stripe_Blue_18_x_26": {
+   "gt": 4,
+   "A_top": 6,
+   "B_base": 6
+  },
+  "Tag_Dishtowel_Green": {
+   "gt": 4,
+   "A_top": 5,
+   "B_base": 4
+  },
+  "Tag_Dishtowel_Waffle_Gray_Checks_18_x_26": {
+   "gt": 4,
+   "A_top": 6,
+   "B_base": 6
+  },
+  "Threshold_Bistro_Ceramic_Dinner_Plate_Ruby_Ring": {
+   "gt": 5,
+   "A_top": 6,
+   "B_base": 4
+  },
+  "Threshold_Dinner_Plate_Square_Rim_White_Porcelain": {
+   "gt": 5,
+   "A_top": 6,
+   "B_base": 3
+  },
+  "Threshold_Hand_Towel_Blue_Medallion_16_x_27": {
+   "gt": 3,
+   "A_top": 6,
+   "B_base": 4
+  },
+  "Threshold_Porcelain_Spoon_Rest_White": {
+   "gt": 6,
+   "A_top": 0,
+   "B_base": 5
+  },
+  "Threshold_Salad_Plate_Square_Rim_Porcelain": {
+   "gt": 4,
+   "A_top": 5,
+   "B_base": 6
+  },
+  "Threshold_Textured_Damask_Bath_Towel_Pink": {
+   "gt": 5,
+   "A_top": 6,
+   "B_base": 6
+  },
+  "Threshold_Tray_Rectangle_Porcelain": {
+   "gt": 6,
+   "A_top": 6,
+   "B_base": 6
+  },
+  "Ubisoft_RockSmith_Real_Tone_Cable_Xbox_360": {
+   "gt": 5,
+   "A_top": 5,
+   "B_base": 6
+  },
+  "Weisshai_Great_White_Shark": {
+   "gt": 5,
+   "A_top": 5,
+   "B_base": 4
+  }
+ }
+}
